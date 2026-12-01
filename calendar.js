@@ -21,7 +21,7 @@ function memoDetails(date){
  let body=lists.map(l=>todoListCard(l,tasks.filter(t=>t.listId===l.id))).join('');
  if(orphans.length){let done=orphans.filter(t=>t.done).length;body+=`<section class="todo-list is-orphan"><header class="todo-list-head"><b>${lists.length?'未分组':'待办'}</b><span class="todo-list-count">${done}/${orphans.length}</span></header><ul class="memo-list">${orphans.map(todoRow).join('')}</ul>${todoAddForm('',lists.length?'添加一条未分组的待办':'记下一件要做的事')}</section>`}
  else if(!lists.length)body+=`<p class="memo-hint">这一天还没有安排。用「新建清单」把几件事收在一起，也可以直接记一条待办。</p>${todoAddForm('','记下一件要做的事')}`;
- else body+=todoAddForm('','添加一条未分组的待办');
+ else body+=`<section class="todo-list is-orphan"><header class="todo-list-head"><b>未分组</b></header><ul class="memo-list"><li class="memo-hint">不属于任何清单的待办会出现在这里。</li></ul>${todoAddForm('','添加一条未分组的待办')}</section>`;
  return `<div class="memo-detail"><h3>${date.slice(5).replace('-',' 月 ')} 日 · 安排</h3>${body}<div class="todo-list-actions"><button class="btn" id="newList">＋ 新建清单</button></div>${records.length?`<div class="memo-records"><div class="kicker">当日存档 · ${records.length}</div>${records.map(e=>`<p>${esc(e.type)} · ${esc(e.title)}</p>`).join('')}</div>`:''}</div>`
 }
 function nextTodoListOrder(date){let ls=db.todoLists.filter(l=>l.date===date);return ls.length?Math.max(...ls.map(l=>Number.isFinite(l.order)?l.order:0))+1:0}
