@@ -1,9 +1,28 @@
-/* 当日安排：清单容器 */
+/* 当日安排：清单卡片（进行中 / 已完成 / 超时） */
 .todo-list{border:1px solid var(--line);background:#f4f0e666;padding:12px 14px;margin:12px 0}
 .todo-list.is-orphan{background:transparent;border-style:dashed}
+.todo-list.is-done{background:#f4f0e633;border-color:#c9c3b6}
+.todo-list.is-expired{border-color:#c9a08a;background:#f7ece4cc}
 .todo-list-head{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
 .todo-list-head b{flex:1;min-width:0;font:16px "Noto Serif CJK SC","Songti SC",serif;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
 .todo-list-count{font:10px Georgia,serif;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.todo-list-meta{display:flex;align-items:center;gap:8px;margin:2px 0 4px;flex-wrap:wrap}
+.todo-list-meta .link-btn{margin-left:auto}
+.todo-timer{font:11px Georgia,serif;letter-spacing:.08em;color:var(--ink);font-variant-numeric:tabular-nums}
+.todo-limit{font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.todo-limit-bar{height:2px;background:#dbd5c9;overflow:hidden;margin:2px 0 6px}
+.todo-limit-bar i{display:block;height:100%;background:#9e2f25;transition:width .6s linear}
+.todo-stamp{display:inline-block;border:1px solid #9e2f25;color:#9e2f25;font:10px/1.2 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.24em;padding:3px 6px 3px 8px;transform:rotate(-2deg)}
+.todo-done-text{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.todo-badge{display:inline-block;border:1px solid #b4613f;color:#a0532f;font-size:10px;letter-spacing:.16em;padding:2px 6px}
+.todo-note{font-size:11px;line-height:1.8;color:#8a5a44;margin:6px 0 8px}
+.todo-list.is-done .memo-list li{padding:6px 0;border-bottom:0}
+.todo-list.is-done .memo-list input{accent-color:var(--muted);opacity:.7}
+.todo-list.is-done .memo-list li span{color:var(--muted)}
+.todo-done-group{margin:12px 0;border:1px dashed var(--line);padding:0 14px 4px}
+.todo-done-group summary{cursor:pointer;padding:10px 0;font:11px "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.12em;color:var(--muted)}
+.todo-done-group summary::marker{color:var(--muted)}
+.todo-done-group .todo-list{border:0;background:transparent;padding:4px 0;margin:0}
 .link-btn{border:0;background:none;color:var(--muted);font-size:10px;letter-spacing:.1em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;white-space:nowrap}
 .link-btn:hover{color:var(--ink)}
 .todo-list .memo-list li{padding:8px 0}
@@ -16,4 +35,4 @@
 .todo-list-actions{margin-top:14px}
 .todo-list-actions .btn{width:100%}
 .memo-detail .memo-hint{margin:6px 0}
-@media(max-width:850px){.todo-list{padding:10px 12px}.todo-list-head b{font-size:15px}}
+@media(max-width:850px){.todo-list{padding:10px 12px}.todo-list-head b{font-size:15px}.todo-list-meta{gap:6px}.todo-stamp{letter-spacing:.18em}}
