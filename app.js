@@ -10,8 +10,9 @@ const fmtMs=ms=>{let s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Ma
 const cnDate=(v=new Date())=>{let d=v instanceof Date?v:new Date(v);return `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`};
 var bootIssue=null;
 let db=load(),view='home',pbSorting=false,timerTick=null,map=null,mapLines=[],roads=[],currentRoad=null,streetQuery='',storyFilter='ALL',storyTag='',storyQuery='',pbMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),pbSelected=dk();
+memoSelected=dk();
 
-function fresh(){return {version:2,pb:{challenges:[],activeTimer:null},street:{done:[],visits:{}},stories:[],notes:[],todos:[],settings:{legacyImported:false}}}
+function fresh(){return {version:2,pb:{challenges:[],activeTimer:null},street:{done:[],visits:{}},stories:[],notes:[],todos:[],todoLists:[],settings:{legacyImported:false}}}
 /* 数据规范化：任何来源（本地、导入、旧项目）的数据都必须能安全渲染，不能让页面白屏。 */
 function toMs(v){if(typeof v==='number'&&Number.isFinite(v))return v;if(typeof v==='string'&&v.trim()){let t=Date.parse(v.trim());if(!Number.isNaN(t))return t}return null}
 function str(v,d=''){return typeof v==='string'?v:typeof v==='number'?String(v):d}
@@ -28,7 +29,8 @@ function normalize(x){
  ensureChallengeOrder(challenges);
  let notesSrc=Array.isArray(x.notes)?x.notes:Array.isArray(x.saves)?x.saves.map(s=>({id:s?.id,text:`${str(s?.title)}${s?.detail?' · '+str(s.detail):''}`,at:s?.at})):[];
  let settings=x.settings&&typeof x.settings==='object'?x.settings:{};
- return {version:2,pb:{challenges,activeTimer:normalizeTimer(pb.activeTimer,challenges)},street:normalizeStreet(x.street),stories:Array.isArray(x.stories)?x.stories.map(normalizeStory).filter(Boolean):[],notes:notesSrc.map(normalizeNote).filter(Boolean),todos:normalizeTodos(x.todos),settings:{legacyImported:settings.legacyImported===true}}
+ let todoLists=normalizeTodoLists(x.todoLists),listIds=new Set(todoLists.map(l=>l.id));
+ return {version:2,pb:{challenges,activeTimer:normalizeTimer(pb.activeTimer,challenges)},street:normalizeStreet(x.street),stories:Array.isArray(x.stories)?x.stories.map(normalizeStory).filter(Boolean):[],notes:notesSrc.map(normalizeNote).filter(Boolean),todos:normalizeTodos(x.todos,listIds),todoLists,settings:{legacyImported:settings.legacyImported===true}}
 }
 function normPB(raw){if(!raw||!Array.isArray(raw.challenges))return null;let challenges=raw.challenges.map(normalizeChallenge).filter(Boolean);return {challenges,activeTimer:normalizeTimer(raw.activeTimer,challenges)}}
 let saveWarnEl=null;
@@ -306,7 +308,7 @@ function mergeDb(base,inc){
  base.pb.activeTimer=base.pb.activeTimer||inc.pb.activeTimer;
  inc.street.done.forEach(x=>{if(!base.street.done.includes(x))base.street.done.push(x)});
  Object.entries(inc.street.visits).forEach(([k,v])=>{if(!base.street.visits[k])base.street.visits[k]=v});
- [['stories','id'],['notes','id'],['todos','id']].forEach(([k,f])=>{inc[k].forEach(x=>{if(!base[k].some(y=>y[f]===x[f]))base[k].push(x)})})
+ [['stories','id'],['notes','id'],['todos','id'],['todoLists','id']].forEach(([k,f])=>{inc[k].forEach(x=>{if(!base[k].some(y=>y[f]===x[f]))base[k].push(x)})})
 }
 function exportAll(){let payload={app:'SAVE POINT',format:'save-point-world',version:2,exportedAt:new Date().toISOString(),data:db},blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`save-point-${dk()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 async function importAll(e){

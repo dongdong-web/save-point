@@ -1,0 +1,19 @@
+/* 当日安排：清单容器 */
+.todo-list{border:1px solid var(--line);background:#f4f0e666;padding:12px 14px;margin:12px 0}
+.todo-list.is-orphan{background:transparent;border-style:dashed}
+.todo-list-head{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+.todo-list-head b{flex:1;min-width:0;font:16px "Noto Serif CJK SC","Songti SC",serif;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.todo-list-count{font:10px Georgia,serif;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
+.link-btn{border:0;background:none;color:var(--muted);font-size:10px;letter-spacing:.1em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0;white-space:nowrap}
+.link-btn:hover{color:var(--ink)}
+.todo-list .memo-list li{padding:8px 0}
+.todo-list .memo-list li:last-child{border-bottom:0}
+.todo-add{display:flex;gap:8px;align-items:center;margin-top:6px}
+.todo-add input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--line);background:transparent;padding:7px 0;font-size:12px;color:var(--ink);outline:none;border-radius:0}
+.todo-add input:focus{border-color:var(--ink)}
+.todo-add input::placeholder{color:#9a968d}
+.todo-add .btn{padding:6px 10px;font-size:12px;letter-spacing:0;line-height:1;min-width:32px}
+.todo-list-actions{margin-top:14px}
+.todo-list-actions .btn{width:100%}
+.memo-detail .memo-hint{margin:6px 0}
+@media(max-width:850px){.todo-list{padding:10px 12px}.todo-list-head b{font-size:15px}}
