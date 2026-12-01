@@ -1,6 +1,6 @@
 let memoMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),memoSelected=null;
 function validMemoDate(value){if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;let d=new Date(value+'T12:00:00');return !isNaN(d)&&dk(d)===value}
-function normalizeTodos(items){return Array.isArray(items)?items.filter(t=>t&&typeof t.text==='string'&&t.text.trim()&&validMemoDate(t.date)).map(t=>({id:id(),text:t.text.trim().slice(0,280),date:t.date,done:t.done===true})):[]}
+function normalizeTodos(items){return Array.isArray(items)?items.filter(t=>t&&typeof t.text==='string'&&t.text.trim()&&validMemoDate(t.date)).map(t=>({id:typeof t.id==='string'&&t.id?t.id:id(),text:t.text.trim().slice(0,280),date:t.date,done:t.done===true})):[]}
 function memoCalendar(ev){
  const month=dk(memoMonth).slice(0,7),today=dk(),days=new Set(ev.map(e=>dk(e.at))),blank=(memoMonth.getDay()+6)%7,n=new Date(memoMonth.getFullYear(),memoMonth.getMonth()+1,0).getDate();
  let cells='<span></span>'.repeat(blank);

@@ -1,0 +1,17 @@
+/* 行动 PB：列表排序控件与成绩编辑 */
+.row-actions{display:flex;gap:8px;align-items:center;justify-self:end}
+.btn.mini{padding:7px 9px;min-width:34px;font-size:12px;letter-spacing:0;line-height:1}
+.btn[disabled]{opacity:.32;cursor:not-allowed}
+.pb-sort-hint{margin:-6px 0 18px;font-size:12px;line-height:1.8;color:var(--muted)}
+.time-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px}
+.time-row label{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.time-row input{width:64px;padding:6px 0;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);font:16px Georgia,serif;text-align:right}
+#rf .actions{margin-top:26px}
+@media(max-width:850px){
+ .section-title{flex-direction:column;align-items:stretch;gap:14px}
+ .section-title>div:first-child{width:100%}
+ .section-title .actions{width:100%;margin-top:0}
+ .row-actions{grid-column:2/3;justify-self:start;margin-top:6px}
+ .time-row{gap:10px}
+ .time-row input{width:56px}
+}
